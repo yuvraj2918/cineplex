@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Cineplex - E-Ticket</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+</head>
+<body>
+  <header>🎟️ Your Star Cineplex E-Ticket</header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="movies.html">Upcoming Movies</a>
+    <a href="trailers.html">Trailers</a>
+    <a href="seating.html">Seating</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <div class="e-ticket-container">
+    <div class="ticket-card">
+      <h2>🎥 Movie Ticket</h2>
+      <div class="ticket-details">
+        <p><strong>🎬 Movie:</strong> <span id="e-ticket-movie"></span></p>
+        <p><strong>🕒 Showtime:</strong> <span id="e-ticket-showtime"></span></p>
+        <p><strong>📍 Theater:</strong> <span id="e-ticket-theater"></span></p>
+        <p><strong>💺 Selected Seats:</strong> <span id="e-ticket-seats"></span></p>
+        <p><strong>💰 Total Price:</strong> ₹<span id="e-ticket-total"></span></p>
+      </div>
+
+      <div id="qr-code" class="qr-section"></div>
+
+      <div class="ticket-buttons">
+        <button onclick="saveAsPDF()">Download E-Ticket 📥</button>
+        <input type="email" id="email" placeholder="Enter your email" class="email-input" required>
+        <button onclick="sendEmail()">Send to Email 📧</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 Star Cineplex. All rights reserved.</footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const seats = urlParams.get('seats');
+    const total = urlParams.get('total');
+    const movie = urlParams.get('movie');
+    const showtime = urlParams.get('showtime');
+    const theater = urlParams.get('theater');
+
+    document.getElementById('e-ticket-movie').innerText = movie;
+    document.getElementById('e-ticket-showtime').innerText = showtime;
+    document.getElementById('e-ticket-theater').innerText = theater;
+    document.getElementById('e-ticket-seats').innerText = seats;
+    document.getElementById('e-ticket-total').innerText = total;
+
+    const qrCodeData = `Movie: ${movie}\nShowtime: ${showtime}\nTheater: ${theater}\nSeats: ${seats}\nTotal: ₹${total}`;
+    QRCode.toCanvas(document.getElementById('qr-code'), qrCodeData, { width: 200 }, (error) => {
+      if (error) console.error(error);
+    });
+
+    function saveAsPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      doc.setFontSize(18);
+      doc.text("Star Cineplex E-Ticket 🎟️", 10, 10);
+      doc.setFontSize(12);
+      doc.text(`Movie: ${movie}`, 10, 20);
+      doc.text(`Showtime: ${showtime}`, 10, 30);
+      doc.text(`Theater: ${theater}`, 10, 40);
+      doc.text(`Selected Seats: ${seats}`, 10, 50);
+      doc.text(`Total Price: ₹${total}`, 10, 60);
+      doc.text("Show this ticket at the entrance.", 10, 70);
+      const qrCodeImage = document.querySelector('#qr-code canvas').toDataURL("image/png");
+      doc.addImage(qrCodeImage, 'PNG', 10, 80, 50, 50);
+      doc.save("e-ticket.pdf");
+    }
+
+    async function sendEmail() {
+      const email = document.getElementById('email').value;
+      if (!email) return alert("Please enter a valid email address.");
+
+      const qrCanvas = document.querySelector('#qr-code canvas');
+      const qrImage = qrCanvas.toDataURL("image/png");
+
+      const res = await fetch("http://localhost:3000/send-ticket", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ movie, showtime, theater, seats, total, email, qrImage })
+      });
+
+      const result = await res.json();
+      alert(result.message);
+    }
+  </script>
+</body>
+</html>

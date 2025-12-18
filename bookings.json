@@ -1,0 +1,70 @@
+[
+  {
+    "id": "1752996629218",
+    "movie": "Saiyaara",
+    "showtime": "12:00 PM",
+    "seats": [
+      "R6",
+      "R7"
+    ],
+    "total": "700"
+  },
+  {
+    "id": "1753003500374",
+    "movie": "Saiyaara",
+    "showtime": "6:00 PM",
+    "seats": [
+      "K8"
+    ],
+    "total": "250"
+  },
+  {
+    "id": "1753005223952",
+    "movie": "Saiyaara",
+    "showtime": "3:00 PM",
+    "seats": [
+      "R6"
+    ],
+    "total": "350"
+  },
+  {
+    "id": "1754931904623",
+    "movie": "Saiyaara",
+    "showtime": "6:00 PM",
+    "seats": [
+      "D8"
+    ],
+    "total": "150"
+  },
+  {
+    "id": "1754934215986",
+    "movie": "Saiyaara",
+    "showtime": "12:00 PM",
+    "seats": [
+      "R8"
+    ],
+    "total": "350",
+    "paymentMethod": "netbanking"
+  },
+  {
+    "id": "1754935576023",
+    "movie": "Saiyaara",
+    "showtime": "12:00 PM",
+    "seats": [
+      "C8",
+      "R5"
+    ],
+    "total": "500",
+    "paymentMethod": "netbanking"
+  },
+  {
+    "id": "1756820038372",
+    "movie": "Son Of Sardar 2",
+    "showtime": "12:00 PM",
+    "seats": [
+      "R6"
+    ],
+    "total": "350",
+    "paymentMethod": "upi"
+  }
+]

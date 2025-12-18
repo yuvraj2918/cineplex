@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Cineplex - Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>Welcome to Star Cineplex</header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="movies.html">Upcoming Movies</a>
+    <a href="trailers.html">Trailers</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h1>Experience Cinema Like Never Before 🎬</h1>
+      <p>Book your tickets now and enjoy the latest blockbusters!</p>
+    </div>
+  </section>
+
+  <section class="booking-section">
+    <h2>🎟️ Book Your Ticket</h2>
+    <div class="booking-form">
+      <label for="movie">Select Movie:</label>
+      <select id="movie" required></select>
+      <label for="showtime">Select Showtime:</label>
+      <select id="showtime" required>
+        <option value="">-- Choose Showtime --</option>
+        <option value="12:00 PM">12:00 PM</option>
+        <option value="3:00 PM">3:00 PM</option>
+        <option value="6:00 PM">6:00 PM</option>
+        <option value="9:00 PM">9:00 PM</option>
+      </select>
+      <button id="proceedBtn">Proceed to Seat Selection</button>
+    </div>
+  </section>
+
+  <section class="now-running">
+    <h2>🎥 Now Running</h2>
+    <div class="movie-list" id="now-running-list"></div>
+  </section>
+
+  <footer>&copy; 2025 Star Cineplex. All rights reserved. | <a href="admin.html" class="admin-login-link">Admin Login</a></footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const movieList = document.getElementById('now-running-list');
+      const movieSelect = document.getElementById('movie');
+      
+      try {
+        const res = await fetch('http://localhost:3000/api/movies');
+        const movies = await res.json();
+        
+        movieList.innerHTML = '';
+        movieSelect.innerHTML = '<option value="">-- Choose Movie --</option>';
+        
+        movies.forEach(movie => {
+          const card = document.createElement('div');
+          card.className = 'movie-card';
+          card.innerHTML = `<img src="http://localhost:3000${movie.poster}" alt="${movie.name}" /><h3>${movie.name}</h3>`;
+          movieList.appendChild(card);
+          
+          const option = document.createElement('option');
+          option.value = movie.name;
+          option.innerText = movie.name;
+          movieSelect.appendChild(option);
+        });
+      } catch (err) {
+        movieList.innerHTML = '<p style="color:red;">Could not fetch movies. Is the server running?</p>';
+      }
+
+      document.getElementById('proceedBtn').addEventListener('click', () => {
+        const movie = movieSelect.value;
+        const showtime = document.getElementById('showtime').value;
+        if (!movie || !showtime) {
+          alert('Please select both a movie and a showtime.');
+          return;
+        }
+        localStorage.setItem('selectedMovie', movie);
+        localStorage.setItem('selectedShowtime', showtime);
+        window.location.href = 'seating.html';
+      });
+    });
+  </script>
+</body>
+</html>

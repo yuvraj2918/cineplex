@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Cineplex - Trailers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body></body>
+    <header>Welcome to Star Cineplex</header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Upcoming Movies</a>
+        <a href="trailers.html">Trailers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="trailers-container" id="trailers-list">
+        <h1>Movie Trailers</h1>
+        </div>
+    <footer>&copy; 2025 Star Cineplex. All rights reserved.</footer>
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const trailersList = document.getElementById('trailers-list');
+        try {
+          const res = await fetch('http://localhost:3000/api/movies');
+          const movies = await res.json();
+          movies.forEach(movie => {
+            const trailerDiv = document.createElement('div');
+            trailerDiv.className = 'trailer';
+            trailerDiv.innerHTML = `
+              <h3>${movie.name}</h3>
+              <iframe width="560" height="315" src="${movie.trailerUrl}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            `;
+            trailersList.appendChild(trailerDiv);
+          });
+        } catch(err) {
+          trailersList.innerHTML += '<p>Could not load trailers.</p>';
+        }
+      });
+    </script>
+</body>
+</html>

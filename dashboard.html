@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard - Star Cineplex</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>Admin Dashboard - Star Cineplex</header>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="admin.html">Logout</a>
+  </nav>
+
+  <div class="admin-dashboard-container">
+    <h2>Manage Movies</h2>
+    <div id="movie-list"></div>
+    <h3>Add / Edit Movie</h3>
+    <form id="movie-form" enctype="multipart/form-data">
+      <input type="hidden" id="movie-id" />
+      <label>Movie Name:</label>
+      <input type="text" id="movie-name" name="name" required title="Enter the movie name" placeholder="Movie Name" />
+      <label>Release Date:</label>
+      <input type="date" id="movie-release" name="releaseDate" required title="Enter the release date" placeholder="Release Date" />
+      <label>YouTube Embed URL:</label>
+      <input type="text" id="movie-trailer" name="trailerUrl" required placeholder="Use the 'Embed' URL from YouTube" />
+      <label>Description:</label>
+      <textarea id="movie-desc" name="description" required title="Enter the movie description" placeholder="Movie Description"></textarea>
+      <label>Poster Image:</label>
+      <input type="file" id="movie-poster-file" name="posterFile" title="Upload the poster image" placeholder="Choose poster image" />
+      <button type="submit">Save Movie</button>
+    </form>
+  </div>
+
+  <script>
+    const token = localStorage.getItem('adminToken');
+    if (!token) window.location.href = 'admin.html';
+
+    const movieListDiv = document.getElementById('movie-list');
+    const movieForm = document.getElementById('movie-form');
+
+    async function fetchMovies() {
+      const res = await fetch('http://localhost:3000/api/movies');
+      const movies = await res.json();
+      movieListDiv.innerHTML = '';
+      movies.forEach(movie => {
+        const div = document.createElement('div');
+        div.className = 'movie-admin-card';
+        div.innerHTML = `
+          <h4>${movie.name}</h4>
+          <p>Release: ${movie.releaseDate}</p>
+          <img src="http://localhost:3000${movie.poster}" width="100" alt="Poster Preview"/>
+          <button onclick='editMovie(${JSON.stringify(movie)})'>Edit</button>
+          <button onclick='deleteMovie("${movie.id}")'>Delete</button>
+        `;
+        movieListDiv.appendChild(div);
+      });
+    }
+
+    function editMovie(movie) {
+      document.getElementById('movie-id').value = movie.id;
+      document.getElementById('movie-name').value = movie.name;
+      document.getElementById('movie-release').value = movie.releaseDate;
+      document.getElementById('movie-desc').value = movie.description;
+      document.getElementById('movie-trailer').value = movie.trailerUrl;
+    }
+
+    async function deleteMovie(id) {
+      if (!confirm('Are you sure?')) return;
+      await fetch(`http://localhost:3000/api/movies/${id}`, {
+        method: 'DELETE',
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      fetchMovies();
+    }
+
+    movieForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('movie-id').value;
+      const formData = new FormData(movieForm);
+      
+      const url = id ? `http://localhost:3000/api/movies/${id}` : 'http://localhost:3000/api/movies';
+      const method = id ? 'PUT' : 'POST';
+
+      await fetch(url, {
+        method,
+        headers: { 'Authorization': `Bearer ${token}` },
+        body: formData
+      });
+
+      movieForm.reset();
+      document.getElementById('movie-id').value = '';
+      fetchMovies();
+    });
+
+    fetchMovies();
+  </script>
+</body>
+</html>

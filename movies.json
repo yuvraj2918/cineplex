@@ -1,0 +1,18 @@
+[
+  {
+    "id": "1753003380368",
+    "name": "Saiyaara",
+    "releaseDate": "2025-07-18",
+    "description": "A Mohit Suri Film ",
+    "poster": "/images/posterFile-1753003380361.jpg",
+    "trailerUrl": "https://www.youtube.com/embed/9r-tT5IN0vg?si=RAlpFsdd-Uv1DsCj"
+  },
+  {
+    "id": "1753003630341",
+    "name": "Son Of Sardar 2",
+    "releaseDate": "2025-07-25",
+    "description": "Reay for the fun",
+    "poster": "/images/posterFile-1753003630334.jpg",
+    "trailerUrl": "https://www.youtube.com/embed/HSX_KPfbP1o?si=J0N1TsCTfCJtgdzt"
+  }
+]

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Star Cineplex - Contact Us</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>Contact Star Cineplex</header>
+  <nav>
+    </nav>
+
+  <section class="contact-container">
+    <h2>Get in Touch</h2>
+    <div class="contact-grid">
+      <div class="contact-form">
+        <h3>Send Us a Message</h3>
+        <form id="contact-form">
+          <input type="text" id="contact-name" placeholder="Your Name" required>
+          <input type="email" id="contact-email" placeholder="Your Email" required>
+          <textarea id="contact-message" placeholder="Your Message" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+      </div>
+    </section>
+
+  <footer>© 2025 Star Cineplex. All rights reserved.</footer>
+
+  <script>
+    document.getElementById('contact-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contact-name').value;
+      const email = document.getElementById('contact-email').value;
+      const message = document.getElementById('contact-message').value;
+
+      try {
+        const res = await fetch('http://localhost:3000/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message })
+        });
+        const result = await res.json();
+        alert(result.message);
+        e.target.reset(); // Clear the form
+      } catch (err) {
+        alert('Failed to send message. Please try again later.');
+      }
+    });
+  </script>
+</body>
+</html>

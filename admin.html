@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login - Star Cineplex</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>Admin Panel - Star Cineplex</header>
+
+   <nav>
+    <a href="index.html">Back to Main Site</a>
+  </nav>
+  
+  <div class="admin-login-container">
+    <h2>Admin Login</h2>
+    <form id="admin-login-form">
+      <label for="username">Username:</label>
+      <input type="text" id="username" required />
+
+      <label for="password">Password:</label>
+      <input type="password" id="password" required />
+
+      <button type="submit">Login</button>
+    </form>
+    <p id="login-error"></p>
+  </div>
+
+  <script>
+    document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+
+      try {
+        const res = await fetch('http://localhost:3000/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+
+        const result = await res.json();
+
+        if (res.ok && result.token) {
+          localStorage.setItem('adminToken', result.token);
+          window.location.href = 'dashboard.html';
+        } else {
+          document.getElementById('login-error').innerText = result.message || 'Login failed';
+        }
+      } catch (err) {
+        document.getElementById('login-error').innerText = 'Network error. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Cineplex - Payment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>Welcome to Star Cineplex</header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Upcoming Movies</a>
+        <a href="trailers.html">Trailers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+    <div class="payment-container">
+        <h1>Complete Your Booking</h1>
+        <div class="payment-details">
+            <p><strong>Movie:</strong> <span id="payment-movie"></span></p>
+            <p><strong>Showtime:</strong> <span id="payment-showtime"></span></p>
+            <p><strong>Seats:</strong> <span id="payment-seats"></span></p>
+            <p><strong>Total Price:</strong> ₹<span id="payment-total"></span></p>
+        </div>
+        <form id="payment-form">
+            <h3>Choose a Payment Method</h3>
+            <div class="payment-options">
+                <label class="payment-method">
+                    <input type="radio" name="paymentMethod" value="card" checked>
+                    Credit/Debit Card
+                </label>
+                <label class="payment-method">
+                    <input type="radio" name="paymentMethod" value="upi">
+                    UPI
+                </label>
+                <label class="payment-method">
+                    <input type="radio" name="paymentMethod" value="netbanking">
+                    Net Banking
+                </label>
+            </div>
+            
+            <div id="card-details" class="payment-section">
+                <h4>Card Details</h4>
+                <label for="card-holder-name">Card Holder Name:</label>
+                <input type="text" id="card-holder-name" placeholder="Name on Card">
+                <label for="card-number">Card Number:</label>
+                <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX">
+                <label for="expiry-date">Expiry Date:</label>
+                <input type="text" id="expiry-date" placeholder="MM/YY">
+                <label for="cvv">CVV:</label>
+                <input type="text" id="cvv" placeholder="XXX">
+            </div>
+
+            <div id="upi-details" class="payment-section">
+                <h4>UPI Details</h4>
+                <label for="upi-id">UPI ID:</label>
+                <input type="text" id="upi-id" placeholder="yourname@bank">
+            </div>
+
+            <div id="netbanking-details" class="payment-section">
+                <h4>Net Banking</h4>
+                <label for="bank-select">Select Your Bank:</label>
+                <select id="bank-select">
+                    <option value="">-- Select Your Bank --</option>
+                    <option value="HDFC">HDFC Bank</option>
+                    <option value="ICICI">ICICI Bank</option>
+                    <option value="SBI">State Bank of India</option>
+                </select>
+            </div>
+
+            <button type="submit">Pay Now</button>
+        </form>
+    </div>
+
+    <footer>© 2025 Star Cineplex. All rights reserved.</footer>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const seats = urlParams.get('seats');
+        const total = urlParams.get('total');
+        const movie = urlParams.get('movie');
+        const showtime = urlParams.get('showtime');
+
+        document.getElementById('payment-movie').innerText = movie;
+        document.getElementById('payment-showtime').innerText = showtime;
+        document.getElementById('payment-seats').innerText = seats;
+        document.getElementById('payment-total').innerText = total;
+
+        const paymentMethods = document.querySelectorAll('input[name="paymentMethod"]');
+        const paymentSections = document.querySelectorAll('.payment-section');
+
+        paymentMethods.forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                paymentSections.forEach(section => section.style.display = 'none');
+                document.getElementById(`${e.target.value}-details`).style.display = 'block';
+            });
+        });
+
+        document.getElementById('payment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const selectedMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+            // You can add client-side validation for each payment method here
+            
+            try {
+                await fetch('http://localhost:3000/api/bookings', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ movie, showtime, seats: seats.split(','), total, paymentMethod: selectedMethod }),
+                });
+
+                alert('Payment successful! Generating e-ticket...');
+                const theater = "Star Cineplex, Mumbai";
+                window.location.href = `e-ticket.html?seats=${seats}&total=${total}&movie=${movie}&showtime=${showtime}&theater=${theater}`;
+            } catch (err) {
+                alert('Failed to book seats. Please try again.');
+            }
+        });
+    </script>
+</body>
+</html>

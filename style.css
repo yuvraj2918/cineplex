@@ -1,0 +1,599 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #111;
+    color: white;
+}
+header {
+    background: crimson;
+    padding: 20px;
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+nav {
+    display: flex;
+    justify-content: center;
+    background: #222;
+    padding: 10px 0;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    transition: 0.3s;
+}
+nav a:hover {
+    background: #ff4b2b;
+    border-radius: 5px;
+}
+.hero {
+    background: url('assets/images/cineplex_banner.jpg') center/cover no-repeat;
+    height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: bold;
+    text-shadow: 3px 3px 10px black;
+}
+footer {
+    text-align: center;
+    background: #000;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+/* Movies Page */
+.movies-container {
+    padding: 20px;
+    text-align: center;
+}
+.movie-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+}
+.movie-card {
+    background: #222;
+    padding: 10px;
+    border-radius: 10px;
+    width: 200px;
+}
+.movie-card img {
+    width: 100%;
+    border-radius: 10px;
+}
+.trailer-btn {
+    display: block;
+    background: crimson;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-top: 10px;
+}
+
+/* Seating Page */
+.seating-container {
+    padding: 20px;
+    text-align: center;
+}
+.screen {
+    background: #444;
+    color: white;
+    padding: 10px;
+    margin-bottom: 20px;
+}
+.seats {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+.seat {
+    background: #555;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 40px;
+    text-align: center;
+}
+.seat.silver {
+    background: #bdc3c7;
+}
+.seat.gold {
+    background: #f1c40f;
+}
+.seat.platinum {
+    background: #3498db;
+}
+.seat.recliner {
+    background: #e74c3c;
+}
+.seat.selected {
+    background: crimson;
+}
+.price-summary {
+    margin-top: 20px;
+}
+
+/* Trailers Page */
+.trailers-container {
+    padding: 20px;
+    text-align: center;
+}
+.trailer {
+    margin-bottom: 20px;
+}
+.trailer iframe {
+    border-radius: 10px;
+}
+
+/* Contact Page */
+.contact-container {
+    padding: 20px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+form input, form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background: #222;
+    color: white;
+}
+form button {
+    background: crimson;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* Payment Page */
+.payment-container {
+    padding: 20px;
+    text-align: center;
+}
+.payment-details {
+    margin-bottom: 20px;
+}
+#payment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+#payment-form input {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #555;
+    background: #222;
+    color: white;
+}
+#payment-form button {
+    background: crimson;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+/* E-Ticket Page */
+.e-ticket-container {
+    padding: 20px;
+    text-align: center;
+}
+.e-ticket-details {
+    background: #222;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.booking-form {
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 300px;
+  margin: 20px auto;
+}
+.booking-form label {
+  font-weight: bold;
+}
+.booking-form select, .booking-form button {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background: #111;
+  color: white;
+}
+.booking-form button {
+  background: crimson;
+  cursor: pointer;
+}
+.booking-form button:hover {
+  background: #ff4b2b;
+}
+
+.admin-login-container {
+  max-width: 400px;
+  margin: 40px auto;
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  color: white;
+}
+
+.admin-login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-login-container input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background: #111;
+  color: white;
+}
+
+.admin-login-container button {
+  background: crimson;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* Admin Dashboard */
+.admin-dashboard-container {
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #222;
+  border-radius: 10px;
+  color: white;
+}
+
+.movie-admin-card {
+  border: 1px solid #555;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 5px;
+  background: #111;
+}
+
+.movie-admin-card button {
+  margin-right: 10px;
+  background: crimson;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: white;
+  cursor: pointer;
+}
+
+.movie-admin-card button:hover {
+  background: #ff4b2b;
+}
+
+/* Modern E-Ticket Styles */
+.ticket-card {
+  background: #222;
+  padding: 20px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: 20px auto;
+  text-align: center;
+  box-shadow: 0 0 10px #000;
+  border: 1px solid #444;
+}
+
+.ticket-card h2 {
+  margin-bottom: 15px;
+  color: crimson;
+  font-size: 24px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ticket-details p {
+  margin: 8px 0;
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.qr-section {
+  margin: 20px 0;
+  text-align: center;
+  background: #111;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #555;
+}
+
+.ticket-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.ticket-buttons button, .ticket-buttons input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background: #111;
+  color: white;
+  font-size: 16px;
+}
+
+.ticket-buttons button {
+  background: crimson;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.ticket-buttons button:hover {
+  background: #ff4b2b;
+}
+
+.email-input {
+  background: #111;
+  color: white;
+  border: 1px solid #555;
+}
+
+/* Modern Home Page */
+.hero {
+  position: relative;
+  background: url('assets/images/cineplex_banner.jpg') center/cover no-repeat;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay {
+  background-color: rgba(0, 0, 0, 0.6);
+  padding: 40px;
+  border-radius: 10px;
+}
+
+.hero-overlay h1 {
+  font-size: 40px;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+.hero-overlay p {
+  font-size: 18px;
+  color: #ddd;
+}
+
+.booking-section {
+  background: #222;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.booking-section h2 {
+  margin-bottom: 20px;
+  color: crimson;
+  font-size: 28px;
+}
+
+.now-running {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.now-running h2 {
+  margin-bottom: 20px;
+  color: crimson;
+  font-size: 28px;
+}
+
+.movie-card {
+  background: #222;
+  padding: 10px;
+  border-radius: 10px;
+  width: 200px;
+  text-align: center;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.movie-card img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.movie-card h3 {
+  margin-top: 10px;
+  color: #fff;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 10px #000;
+}
+
+/* Contact Page Modern */
+.contact-container {
+  padding: 40px 20px;
+  max-width: 1000px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.contact-container h2 {
+  color: crimson;
+  margin-bottom: 10px;
+}
+
+.contact-container p {
+  color: #ccc;
+  margin-bottom: 30px;
+}
+
+.contact-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+}
+
+.contact-form, .contact-info {
+  flex: 1 1 300px;
+  background: #222;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: left;
+}
+
+.contact-form h3, .contact-info h3 {
+  margin-bottom: 15px;
+  color: crimson;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact-form input, .contact-form textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background: #111;
+  color: white;
+}
+
+.contact-form button {
+  background: crimson;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.contact-form button:hover {
+  background: #ff4b2b;
+}
+
+.contact-info p {
+  margin: 8px 0;
+}
+
+.map-container {
+  margin-top: 40px;
+}
+
+.map-container h3 {
+  color: crimson;
+  margin-bottom: 10px;
+}
+
+.seat.selected {
+    background: crimson;
+}
+
+.seat.booked {
+    background: #333;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.price-summary {
+    margin-top: 20px;
+}
+
+
+.seat.booked {
+    background: #333;
+    color: #888;
+    cursor: not-allowed;
+}
+
+
+/* Modern Payment Styles */
+.payment-options {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.payment-method {
+  background: #333;
+  padding: 15px 25px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.payment-method:hover {
+  background: #444;
+}
+
+.payment-method input[type="radio"] {
+  display: none;
+}
+
+.payment-method input[type="radio"]:checked + .payment-method {
+  border-color: crimson;
+  background: #444;
+}
+
+.payment-method:has(input[type="radio"]:checked) {
+  border-color: crimson;
+  background: #444;
+}
+
+.payment-section {
+  background: #111;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+.payment-section h4 {
+  color: crimson;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #444;
+  padding-bottom: 10px;
+}
+
+#payment-form input, #payment-form select {
+  width: 100%;
+  box-sizing: border-box;
+}

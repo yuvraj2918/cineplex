@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Cineplex - Upcoming Movies</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>Welcome to Star Cineplex</header>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="movies.html">Upcoming Movies</a>
+        <a href="trailers.html">Trailers</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="movies-container">
+        <h1>Upcoming Movies</h1>
+        <div class="movie-list" id="upcoming-movies-list">
+            </div>
+    </div>
+
+    <footer>&copy; 2025 Star Cineplex. All rights reserved. | <a href="admin.html" class="admin-login-link">Admin Login</a></footer>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', async () => {
+        const movieList = document.getElementById('upcoming-movies-list');
+        try {
+          const res = await fetch('http://localhost:3000/api/movies');
+          const movies = await res.json();
+          
+          if (movies.length === 0) {
+            movieList.innerHTML = '<p>No upcoming movies found.</p>';
+            return;
+          }
+
+          movieList.innerHTML = ''; // Clear any existing content
+          movies.forEach(movie => {
+            const card = document.createElement('div');
+            card.className = 'movie-card';
+            card.innerHTML = `
+              <img src="http://localhost:3000${movie.poster}" alt="${movie.name}">
+              <h3>${movie.name}</h3>
+              <p>Release Date: ${new Date(movie.releaseDate).toLocaleDateString()}</p>
+              <a href="trailers.html" class="trailer-btn">Watch Trailer</a>
+            `;
+            movieList.appendChild(card);
+          });
+        } catch (err) {
+          movieList.innerHTML = '<p style="color:red;">Could not fetch movies. Please make sure your server is running.</p>';
+        }
+      });
+    </script>
+</body>
+</html>
